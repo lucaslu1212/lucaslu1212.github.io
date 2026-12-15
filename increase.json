@@ -1,0 +1,1186 @@
+{
+    "title": "2026/12/15 16:45:48 录制的内容",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 1365,
+            "height": 919,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "doubleClick",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 24,
+            "offsetX": 561
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 24,
+            "offsetX": 561
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 24,
+            "offsetX": 561
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 24,
+            "offsetX": 561
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 24,
+            "offsetX": 560
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 28,
+            "offsetX": 519
+        },
+        {
+            "type": "doubleClick",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 29,
+            "offsetX": 480
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 475
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 473
+        },
+        {
+            "type": "doubleClick",
+            "target": "main",
+            "selectors": [
+                [
+                    "#mainContent"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]"
+                ],
+                [
+                    "pierce/#mainContent"
+                ]
+            ],
+            "offsetY": 681,
+            "offsetX": 747
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#mainContent"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]"
+                ],
+                [
+                    "pierce/#mainContent"
+                ]
+            ],
+            "offsetY": 681,
+            "offsetX": 747
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#mainContent"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]"
+                ],
+                [
+                    "pierce/#mainContent"
+                ]
+            ],
+            "offsetY": 681,
+            "offsetX": 747
+        },
+        {
+            "type": "doubleClick",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 472
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 477
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 480
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 482
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 482
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 482
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 482
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 482
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 482
+        },
+        {
+            "type": "doubleClick",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 485
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/🍖 喂食（消耗 100 宠物积分）"
+                ],
+                [
+                    "#mainContent > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"mainContent\"]/div/button"
+                ],
+                [
+                    "pierce/#mainContent > div > button"
+                ],
+                [
+                    "text/🍖 喂食（消耗 100"
+                ]
+            ],
+            "offsetY": 30,
+            "offsetX": 485
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#toast > div:nth-of-type(14)"
+                ],
+                [
+                    "xpath///*[@id=\"toast\"]/div[14]"
+                ],
+                [
+                    "pierce/#toast > div:nth-of-type(14)"
+                ]
+            ],
+            "offsetY": 32,
+            "offsetX": 273.155517578125
+        }
+    ]
+}
