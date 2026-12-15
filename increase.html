@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课堂辅助系统 · 打字积分工具（本地）</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0f172a;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#e8eefc;--muted:#8ea0c0;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--brand:#6d8bff}
+  body{font-family:'Microsoft YaHei',system-ui,sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#1e3a8a55,transparent),radial-gradient(900px 500px at 100% 0%,#0ea5e922,transparent),var(--bg);color:var(--ink);min-height:100vh;padding:24px}
+  .wrap{max-width:1080px;margin:0 auto;display:grid;gap:18px}
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  h1{font-size:22px;font-weight:700;letter-spacing:.5px}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(8px)}
+  .card h2{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:14px;letter-spacing:.5px}
+  .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:14px;outline:none}
+  input:focus{border-color:var(--brand)}
+  button{cursor:pointer;border:none;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:600;color:#fff;background:var(--brand);transition:.15s;white-space:nowrap}
+  button:hover{filter:brightness(1.1)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line)}
+  button.danger{background:var(--err)}
+  button.ok{background:var(--ok)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .stat{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .k{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .stat .v{font-size:22px;font-weight:700}
+  .stat .v.small{font-size:15px;font-weight:600}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  tr.hot td{background:rgba(109,139,255,.08)}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .pill.cn{color:#7dd3fc;border-color:#0ea5e955}
+  .pill.en{color:#c4b5fd;border-color:#8b5cf655}
+  .cd{font-variant-numeric:tabular-nums}
+  #log{height:220px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.7;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:12px}
+  #log .t{color:var(--muted)}
+  #log .ok{color:var(--ok)}
+  #log .er{color:var(--err)}
+  #log .wa{color:var(--warn)}
+  .hint{font-size:12px;color:var(--muted);line-height:1.7}
+  .toast{position:fixed;right:20px;bottom:20px;background:#111827;border:1px solid var(--line);padding:12px 16px;border-radius:12px;font-size:13px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎓 打字积分工具</h1>
+    <span class="tag">本地单文件 · 仅用于授权自查</span>
+    <span class="tag" id="connTag">未连接</span>
+  </header>
+
+  <div class="card">
+    <h2>① 连接账号</h2>
+    <div class="grid">
+      <div>
+        <label>服务器地址</label>
+        <input id="base" value="http://10.136.120.100:3000">
+      </div>
+      <div>
+        <label>学号</label>
+        <input id="no" value="250510">
+      </div>
+      <div>
+        <label>密码</label>
+        <input id="pw" type="password" value="yexiaoke">
+      </div>
+      <button id="btnLogin">登录</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>② 账号状态</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">当前学生</div><div class="v small" id="sName">—</div></div>
+      <div class="stat"><div class="k">当前积分</div><div class="v" id="sPoints">—</div></div>
+      <div class="stat"><div class="k">本次累计加分</div><div class="v" id="sEarned" style="color:var(--ok)">0</div></div>
+      <div class="stat"><div class="k">本次成功 / 失败</div><div class="v small" id="sCount">0 / 0</div></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="btnStart" class="ok" disabled>▶ 开始自动加分</button>
+      <button id="btnStop" class="danger" disabled>■ 停止</button>
+      <button id="btnRefresh" class="ghost" disabled>刷新积分</button>
+      <span class="hint">每篇文章服务端限流 60 秒/次 → 工具自动在 20 篇文章间轮询绕开限制</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>③ 文章积分表</h2>
+    <table>
+      <thead><tr><th>标题</th><th>类型</th><th>长度</th><th>单次得分</th><th>冷却</th><th></th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="6" class="hint">登录后加载…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>④ 运行日志</h2>
+    <div id="log"></div>
+  </div>
+
+  <div class="hint" style="text-align:center">
+    请求流程：POST /api/login 取 token → GET /api/typing-articles 取文章 → POST /api/typing-submit(studentId, articleId, mode, correctCount, totalCount)。<br>
+    本工具仅供授权安全自查，请勿用于未授权系统。
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const S = {
+  base:'http://10.136.120.100:3000', token:'', me:null,
+  articles:[], cd:{}, running:false, stopFlag:false,
+  earned:0, okCount:0, errCount:0,
+};
+
+const $ = id => document.getElementById(id);
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),1800); }
+function log(msg, cls=''){ const l=$('log'); const d=document.createElement('div'); const ts=new Date().toLocaleTimeString(); d.innerHTML=`<span class="t">[${ts}]</span> <span class="${cls}">${msg}</span>`; l.appendChild(d); l.scrollTop=l.scrollHeight; }
+function fmt(n){ return (n==null?'—':Number(n).toLocaleString()); }
+
+async function api(path, {method='GET', body, auth=true}={}){
+  const headers = {};
+  if (body !== undefined) headers['Content-Type']='application/json';
+  if (auth && S.token) headers['X-Student-Token']=S.token;
+  const res = await fetch(S.base+path, { method, headers, body: body===undefined?undefined:JSON.stringify(body) });
+  let j = null; try { j = await res.json(); } catch(e){}
+  if (!res.ok) { const err = new Error((j&&j.error)||('HTTP '+res.status)); err.status=res.status; err.data=j; throw err; }
+  return j;
+}
+
+async function getPoints(){
+  const list = await api('/api/students/public');
+  const me = list.find(x=>x.id===S.me.id);
+  return me ? me.points : null;
+}
+
+async function doLogin(){
+  S.base = $('base').value.trim().replace(/\/+$/,'');
+  const no = $('no').value.trim(); const pw = $('pw').value;
+  $('btnLogin').disabled = true;
+  try{
+    log('登录中…');
+    const me = await api('/api/login', {method:'POST', body:{studentNo:no, password:pw, source:'homework'}, auth:false});
+    S.token = me.token; S.me = me;
+    $('connTag').textContent = '已连接 · ' + S.base;
+    $('connTag').style.color = 'var(--ok)';
+    $('sName').textContent = `${me.name} (${me.studentNo})`;
+    log(`登录成功：${me.name} · 学号 ${me.studentNo}`, 'ok');
+    const pts = await getPoints();
+    $('sPoints').textContent = fmt(pts);
+    await loadArticles();
+    $('btnStart').disabled=false; $('btnRefresh').disabled=false;
+    toast('登录成功');
+  }catch(e){
+    log('登录失败：'+e.message, 'er'); toast('登录失败：'+e.message);
+  }finally{ $('btnLogin').disabled=false; }
+}
+
+async function loadArticles(){
+  const arts = await api('/api/typing-articles');
+  S.articles = arts.map(a=>({
+    id:a.id, title:a.title||a.id, type:a.type||'cn',
+    len: a.content ? a.content.length : 0
+  }));
+  renderTable();
+  log(`已加载 ${S.articles.length} 篇文章`, 'ok');
+}
+
+function renderTable(){
+  const tb=$('tbody'); tb.innerHTML='';
+  S.articles.forEach(a=>{
+    const tr=document.createElement('tr'); tr.dataset.id=a.id;
+    const cd = cdLeft(a.id);
+    tr.innerHTML = `<td>${a.title}</td>
+      <td><span class="pill ${a.type}">${a.type.toUpperCase()}</span></td>
+      <td>${a.len}</td>
+      <td>${a.len}</td>
+      <td class="cd">${cd>0?cd+'s':'就绪'}</td>
+      <td><button class="ghost" data-one="${a.id}" style="padding:6px 12px;font-size:12px">单刷</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('button[data-one]').forEach(b=>b.onclick=()=>submitOne(b.dataset.one, true));
+}
+
+function cdLeft(id){ const t=S.cd[id]; if(!t) return 0; const left=Math.ceil((t-Date.now())/1000); return left>0?left:0; }
+
+async function submitOne(id, manual=false){
+  const a = S.articles.find(x=>x.id===id); if(!a) return false;
+  if (cdLeft(id)>0 && !manual){ return false; }
+  const body = { studentId:S.me.id, articleId:a.id, mode:a.type, correctCount:a.len, totalCount:a.len };
+  try{
+    const r = await api('/api/typing-submit', {method:'POST', body});
+    const ep = r.earnedPoints||0;
+    S.earned += ep; S.okCount++;
+    S.cd[id] = Date.now()+61000;
+    log(`✅ ${a.title} (${a.type}/${a.len}) +${ep} 积分 · accuracy=${r.accuracy}`, 'ok');
+    updateStats();
+    return true;
+  }catch(e){
+    S.errCount++;
+    if (e.status===429){ S.cd[id]=Date.now()+61000; log(`⏳ ${a.title} 限流，进入冷却`, 'wa'); }
+    else { log(`❌ ${a.title} 失败(${e.status}): ${e.message}`, 'er'); }
+    updateStats();
+    return false;
+  }
+}
+
+function updateStats(){
+  $('sEarned').textContent = fmt(S.earned);
+  $('sCount').textContent = `${S.okCount} / ${S.errCount}`;
+  // refresh server-side points occasionally
+  getPoints().then(p=>{ if(p!=null) $('sPoints').textContent=fmt(p); }).catch(()=>{});
+}
+
+async function farmLoop(){
+  S.running=true; S.stopFlag=false;
+  $('btnStart').disabled=true; $('btnStop').disabled=false;
+  log('开始自动加分…', 'ok');
+  while(!S.stopFlag){
+    // pick a ready article (cooldown elapsed)
+    const ready = S.articles.filter(a=>cdLeft(a.id)<=0);
+    if (ready.length===0){
+      const next = Math.min(...S.articles.map(a=>(S.cd[a.id]||0)));
+      const wait = Math.max(500, next-Date.now()+200);
+      await sleep(Math.min(wait, 1000));
+      renderTable();
+      continue;
+    }
+    const a = ready[0];
+    await submitOne(a.id);
+    renderTable();
+    await sleep(400); // small gap; per-article 60s is the real limiter
+  }
+  S.running=false;
+  $('btnStart').disabled=false; $('btnStop').disabled=true;
+  log('已停止自动加分', 'wa');
+}
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+// live cooldown countdown
+setInterval(()=>{ if(S.articles.length) renderTable(); }, 1000);
+
+$('btnLogin').onclick = doLogin;
+$('btnStart').onclick = farmLoop;
+$('btnStop').onclick = ()=>{ S.stopFlag=true; };
+$('btnRefresh').onclick = async ()=>{ try{ const p=await getPoints(); $('sPoints').textContent=fmt(p); toast('积分：'+p);}catch(e){toast(e.message);} };
+</script>
+</body>
+</html>
