@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课堂辅助系统 · 自动加分工具</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{min-height:100vh;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#e8eefc;
+    background:radial-gradient(1200px 700px at 15% -10%,#1b3b6f 0%,transparent 55%),
+               radial-gradient(900px 600px at 110% 110%,#1b5a53 0%,transparent 50%),
+               linear-gradient(160deg,#0b1220,#0e1729 45%,#0b1322);padding:26px 16px 40px}
+  .wrap{max-width:920px;margin:0 auto}
+  .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .hero h1{margin:0;font-size:22px;letter-spacing:.5px}
+  .hero p{margin:6px 0 0;color:#8ea5c7;font-size:13px}
+  .card{background:rgba(18,29,49,.86);border:1px solid rgba(114,153,214,.18);border-radius:16px;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);padding:20px;backdrop-filter:blur(8px);margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:#8ea5c7;margin-bottom:6px}
+  input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(114,153,214,.28);
+    background:#0b1424;color:#e8eefc;font-size:14px;outline:none;transition:.15s}
+  input:focus{border-color:#4f8df7;box-shadow:0 0 0 3px rgba(79,141,247,.18)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button{border:0;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer;
+    color:#fff;transition:transform .1s,opacity .15s;font-family:inherit}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn-main{background:linear-gradient(135deg,#2f7df6,#6a4df7)}
+  .btn-typing{background:linear-gradient(135deg,#0f9d8a,#1f7a5c)}
+  .btn-stop{background:linear-gradient(135deg,#b3354a,#7d2033)}
+  .btn-ghost{background:#1a2a44;border:1px solid rgba(114,153,214,.3)}
+  .status{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:14px;
+    border-top:1px dashed rgba(114,153,214,.22);font-size:13px}
+  .pill{padding:5px 11px;border-radius:999px;font-weight:700;font-size:12.5px}
+  .pill-name{background:rgba(79,141,247,.16);color:#a9c8ff}
+  .pill-points{background:rgba(255,193,7,.14);color:#ffd66b}
+  .pill-pet{background:rgba(63,214,154,.14);color:#7ef0c0}
+  .pill-id{background:rgba(142,165,199,.12);color:#93a8c8;font-weight:500}
+  .log-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .log-head h2{margin:0;font-size:14px;color:#b9c9e6;letter-spacing:.5px}
+  .log-head button{padding:6px 12px;font-size:12px}
+  #log{height:330px;overflow-y:auto;border-radius:12px;border:1px solid rgba(114,153,214,.16);
+    background:#070d18;padding:12px 13px;font-family:"Cascadia Mono",Consolas,"Courier New",monospace;
+    font-size:12.5px;line-height:1.65}
+  #log .line{display:flex;gap:8px;white-space:pre-wrap;word-break:break-word;margin-bottom:2px}
+  #log .ts{color:#5d7395;flex:0 0 auto}
+  #log .msg{flex:1 1 auto}
+  #log .ok .msg{color:#6fe3a1}
+  #log .warn .msg{color:#ffc76b}
+  #log .err .msg{color:#ff8397}
+  #log .skip .msg{color:#7b8dab}
+  #log .info .msg{color:#a9c8ff}
+  #log .head .msg{color:#c9d9f5;font-weight:700}
+  .hint{margin-top:12px;color:#7b8dab;font-size:12px;line-height:1.7}
+  .hint code{background:#0b1424;padding:1px 6px;border-radius:5px;color:#9fc1ff}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.25);
+    border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  a{color:#8fb8ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>课堂辅助系统 · 自动加分工具</h1>
+      <p>输入学生学号与密码：一键领取练习 / 拖拽题 / 每日答题 / 一站到底积分，并可挂机自动打字刷分。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="baseUrl">服务器地址</label>
+        <input id="baseUrl" type="text" value="http://10.136.120.100:3000" spellcheck="false" autocomplete="off">
+      </div>
+      <div>
+        <label for="studentNo">学生学号</label>
+        <input id="studentNo" type="text" placeholder="例如 250510" spellcheck="false" autocomplete="username">
+      </div>
+      <div>
+        <label for="password">学生密码</label>
+        <input id="password" type="password" placeholder="登录密码" autocomplete="current-password">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnInstant" class="btn-main">⚡ 一键自动加分</button>
+      <button id="btnTyping" class="btn-typing">⌨️ 启动打字刷分</button>
+      <button id="btnStop" class="btn-stop" disabled>⏹ 停止挂机</button>
+      <button id="btnRefresh" class="btn-ghost">🔄 刷新积分</button>
+    </div>
+
+    <div class="status">
+      <span id="userInfo" class="pill pill-name">未登录</span>
+      <span id="pointsBadge" class="pill pill-points">⭐ -</span>
+      <span id="petBadge" class="pill pill-pet">🐾 -</span>
+      <span id="studentIdInfo" class="pill pill-id">ID -</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="log-head">
+      <h2>运行日志</h2>
+      <button id="btnClearLog" class="btn-ghost">清空</button>
+    </div>
+    <div id="log"></div>
+    <div class="hint">
+      说明：①「一键自动加分」会调用练习完成接口（无需做题）、提交拖拽题、完成每日答题与一站到底；已领取过的会自动跳过。
+      ②「启动打字刷分」会按服务器 150 字/分钟的速度限制自动计时并提交，约每 60 秒获得一次积分，可长时间挂机。
+      ③ 同一学号单设备登录，挂机期间在别处登录该账号会使本工具令牌失效，工具会自动重新登录。
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    baseUrl: $('baseUrl'), studentNo: $('studentNo'), password: $('password'),
+    btnInstant: $('btnInstant'), btnTyping: $('btnTyping'), btnStop: $('btnStop'),
+    btnRefresh: $('btnRefresh'), btnClearLog: $('btnClearLog'), log: $('log'),
+    userInfo: $('userInfo'), pointsBadge: $('pointsBadge'), petBadge: $('petBadge'),
+    studentIdInfo: $('studentIdInfo')
+  };
+
+  var state = {
+    token: '',
+    sid: '',
+    user: null,
+    points: null,
+    petPoints: null,
+    creds: null,
+    instantRunning: false,
+    typingRunning: false,
+    stopFlag: false,
+    nextSubmitAt: 0,
+    typingItems: [],
+    questionMap: null
+  };
+
+  var MS_PER_CHAR = 450;   // 150 字/分钟 => 400ms/字，取 450ms 留安全余量
+  var COOLDOWN_MS = 62000; // 服务器提交冷却 60 秒
+
+  // ---------- 基础工具 ----------
+  function base() { return String(els.baseUrl.value || '').trim().replace(/\/+$/, ''); }
+
+  function nowStr() {
+    var d = new Date();
+    var p = function (n, l) { return String(n).padStart(l || 2, '0'); };
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function log(msg, type) {
+    var line = document.createElement('div');
+    line.className = 'line ' + (type || 'info');
+    var ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = nowStr();
+    var m = document.createElement('span'); m.className = 'msg'; m.textContent = msg;
+    line.appendChild(ts); line.appendChild(m);
+    els.log.appendChild(line);
+    while (els.log.children.length > 400) els.log.removeChild(els.log.firstChild);
+    els.log.scrollTop = els.log.scrollHeight;
+  }
+
+  function errText(r) {
+    if (!r) return '无响应';
+    if (r.data && (r.data.error || r.data.message)) return String(r.data.error || r.data.message);
+    return 'HTTP ' + r.status;
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) {
+      var end = Date.now() + Math.max(0, ms);
+      var t = setInterval(function () {
+        if (state.stopFlag || Date.now() >= end) { clearInterval(t); resolve(); }
+      }, 200);
+    });
+  }
+
+  function renderUser() {
+    if (!state.user) {
+      els.userInfo.textContent = '未登录';
+      els.pointsBadge.textContent = '⭐ -';
+      els.petBadge.textContent = '🐾 -';
+      els.studentIdInfo.textContent = 'ID -';
+      return;
+    }
+    var u = state.user;
+    els.userInfo.textContent = u.name + ' · ' + u.grade + u.className + '班 · ' + u.studentNo;
+    els.pointsBadge.textContent = '⭐ ' + (state.points == null ? '-' : state.points);
+    els.petBadge.textContent = '🐾 ' + (state.petPoints == null ? '-' : state.petPoints);
+    els.studentIdInfo.textContent = 'ID ' + state.sid;
+  }
+
+  function syncButtons() {
+    els.btnInstant.disabled = state.instantRunning || state.typingRunning;
+    els.btnTyping.disabled = state.typingRunning || state.instantRunning;
+    els.btnStop.disabled = !state.typingRunning;
+    els.btnInstant.innerHTML = state.instantRunning ? '<span class="spin"></span>领取中…' : '⚡ 一键自动加分';
+    els.btnTyping.innerHTML = state.typingRunning ? '<span class="spin"></span>打字刷分中…' : '⌨️ 启动打字刷分';
+  }
+
+  // ---------- API ----------
+  async function api(method, path, body, opts) {
+    opts = opts || {};
+    var headers = {};
+    if (opts.auth !== false && state.token) headers['X-Student-Token'] = state.token;
+    if (body !== undefined && body !== null) headers['Content-Type'] = 'application/json';
+    var res;
+    try {
+      res = await fetch(base() + path, {
+        method: method,
+        headers: headers,
+        body: body !== undefined && body !== null ? JSON.stringify(body) : undefined,
+        cache: 'no-store'
+      });
+    } catch (e) {
+      return { ok: false, status: 0, data: { error: '网络错误：' + (e && e.message ? e.message : e) } };
+    }
+    var text = '';
+    try { text = await res.text(); } catch (e) {}
+    var data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = { raw: text }; } }
+    return { ok: res.ok, status: res.status, data: data };
+  }
+
+  async function login() {
+    var no = String(els.studentNo.value || '').trim();
+    var pw = String(els.password.value || '');
+    if (!no) throw new Error('请填写学生学号');
+    if (!pw) throw new Error('请填写学生密码');
+    if (!base()) throw new Error('请填写服务器地址');
+    var r = await api('POST', '/api/login', { studentNo: no, password: pw }, { auth: false });
+    if (!r.ok || !r.data || !r.data.token) throw new Error(errText(r));
+    state.token = r.data.token;
+    state.sid = r.data.id;
+    state.user = r.data;
+    state.points = r.data.points;
+    state.petPoints = r.data.petPoints;
+    state.creds = { studentNo: no, password: pw, base: base() };
+    renderUser();
+    log('登录成功：' + r.data.name + '（学号 ' + r.data.studentNo + '），当前积分 ' + r.data.points, 'ok');
+    return r.data;
+  }
+
+  async function ensureLogin() {
+    var no = String(els.studentNo.value || '').trim();
+    var pw = String(els.password.value || '');
+    var url = base();
+    if (state.token && state.sid && state.creds &&
+        state.creds.studentNo === no && state.creds.password === pw && state.creds.base === url) {
+      return;
+    }
+    await login();
+  }
+
+  async function refreshPoints(silent) {
+    var r = await api('GET', '/api/students', undefined, { auth: false });
+    if (r.ok && Array.isArray(r.data)) {
+      var me = r.data.find(function (s) { return s.id === state.sid; });
+      if (me) {
+        state.points = me.points;
+        state.petPoints = me.petPoints;
+        renderUser();
+        if (!silent) log('当前积分已刷新：' + state.points + '（宠物积分 ' + state.petPoints + '）', 'info');
+        return true;
+      }
+    }
+    if (!silent) log('刷新积分失败：' + errText(r), 'warn');
+    return false;
+  }
+
+  function applyEarned(data, earned) {
+    if (!data) return;
+    if (typeof data.newPoints === 'number') state.points = data.newPoints;
+    else if (typeof earned === 'number' && state.points != null) state.points += earned;
+    if (typeof data.newPetPoints === 'number') state.petPoints = data.newPetPoints;
+    else if (typeof earned === 'number' && state.petPoints != null) state.petPoints += earned;
+    renderUser();
+  }
+
+  // ---------- 答题答案解析 ----------
+  async function getQuestionMap(force) {
+    if (state.questionMap && !force) return state.questionMap;
+    var r = await api('GET', '/api/questions', undefined, { auth: false });
+    if (!r.ok || !Array.isArray(r.data)) throw new Error('获取题库失败：' + errText(r));
+    var m = new Map();
+    r.data.forEach(function (q) { if (q && q.id) m.set(q.id, q); });
+    state.questionMap = m;
+    return m;
+  }
+
+  function normTF(v) {
+    var s = String(v == null ? '' : v).trim().toLowerCase();
+    if (s === '对' || s === '正确' || s === 'true' || s === 't' || s === '1') return 'true';
+    if (s === '错' || s === '错误' || s === 'false' || s === 'f' || s === '0') return 'false';
+    return s;
+  }
+
+  function buildAnswers(ids, qmap) {
+    var answers = {};
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      var q = qmap.get(id);
+      if (!q) return { ok: false, reason: '题库中缺少题目 ' + id };
+      var t = q.type;
+      if (t === 'choice') {
+        answers[id] = String(q.answer == null ? '' : q.answer).trim().toUpperCase();
+      } else if (t === 'truefalse') {
+        answers[id] = normTF(q.answer);
+      } else if (t === 'fill' || t === 'sort') {
+        answers[id] = String(q.answer == null ? '' : q.answer);
+      } else if (t === 'matching') {
+        answers[id] = typeof q.answer === 'string' ? q.answer : JSON.stringify(q.answer || {});
+      } else {
+        return { ok: false, reason: '暂不支持的题型：' + t };
+      }
+    }
+    return { ok: true, answers: answers };
+  }
+
+  // ---------- 一键领取 ----------
+  async function runInstant() {
+    if (state.instantRunning) return;
+    state.instantRunning = true;
+    syncButtons();
+    var earnedTotal = 0;
+    var skipped = 0;
+    var failed = 0;
+    try {
+      await ensureLogin();
+      log('━━━━━━ 开始一键领取全部可领积分 ━━━━━━', 'head');
+
+      // 1) 练习：完成接口不校验是否真正作答，且未启用的练习也能领取
+      var pracRes = await api('GET', '/api/practices', undefined, { auth: false });
+      if (pracRes.ok && Array.isArray(pracRes.data)) {
+        for (var i = 0; i < pracRes.data.length; i++) {
+          var p = pracRes.data[i];
+          var r = await api('POST', '/api/practice/complete', {
+            practiceId: p.id, studentId: state.sid, duration: 1500, totalAttempts: 1
+          });
+          if (r.ok && r.data && r.data.success) {
+            var got = Number(r.data.earnedPoints || 0);
+            earnedTotal += got;
+            applyEarned(r.data, got);
+            log('练习「' + p.name + '」 +' + got + ' 积分', 'ok');
+          } else if (/已完成|重复/.test(errText(r))) {
+            skipped++;
+          } else {
+            failed++;
+            log('练习「' + p.name + '」失败：' + errText(r), 'warn');
+          }
+        }
+      } else {
+        log('获取练习列表失败：' + errText(pracRes), 'warn');
+      }
+
+      // 2) 拖拽题：直接提交 percent=100 即可得分（停用的题同样有效）
+      var dragRes = await api('GET', '/api/drag-exercises', undefined, { auth: false });
+      var dragStatusRes = await api('GET', '/api/drag-exercises/student-status?studentId=' + encodeURIComponent(state.sid));
+      if (dragRes.ok && Array.isArray(dragRes.data)) {
+        var doneSet = new Set();
+        var raw = dragStatusRes.data && (dragStatusRes.data.completedExercises || dragStatusRes.data.completed || dragStatusRes.data);
+        if (Array.isArray(raw)) raw.forEach(function (x) { doneSet.add(x); });
+        else if (raw && typeof raw === 'object') Object.keys(raw).forEach(function (k) { doneSet.add(k); });
+        for (var j = 0; j < dragRes.data.length; j++) {
+          var d = dragRes.data[j];
+          if (doneSet.has(d.id)) { skipped++; continue; }
+          var dr = await api('POST', '/api/drag-exercises/submit', {
+            studentId: state.sid, exerciseId: d.id, percent: 100
+          });
+          if (dr.ok && dr.data && dr.data.success) {
+            var dg = Number(dr.data.earnedPoints || 0);
+            earnedTotal += dg;
+            applyEarned(dr.data, dg);
+            log('拖拽题「' + d.name + '」 +' + dg + ' 积分', 'ok');
+          } else if (/已完成|重复/.test(errText(dr))) {
+            skipped++;
+          } else {
+            failed++;
+            log('拖拽题「' + d.name + '」失败：' + errText(dr), 'warn');
+          }
+        }
+      }
+
+      // 3) 体验应用（当前全部停用；若老师启用则可直接完成领取）
+      var expRes = await api('GET', '/api/experience', undefined, { auth: false });
+      var expStatusRes = await api('GET', '/api/experience/student-status?studentId=' + encodeURIComponent(state.sid));
+      if (expRes.ok && Array.isArray(expRes.data)) {
+        var expDone = new Set();
+        var rawE = expStatusRes.data && (expStatusRes.data.completedExperiences || expStatusRes.data.completed || expStatusRes.data);
+        if (Array.isArray(rawE)) rawE.forEach(function (x) { expDone.add(x); });
+        else if (rawE && typeof rawE === 'object') Object.keys(rawE).forEach(function (k) { expDone.add(k); });
+        for (var k = 0; k < expRes.data.length; k++) {
+          var e = expRes.data[k];
+          if (expDone.has(e.id)) continue;
+          var er = await api('POST', '/api/experience/complete', { studentId: state.sid, experienceId: e.id });
+          if (er.ok && er.data && er.data.success) {
+            var eg = Number(er.data.earnedPoints || 0);
+            earnedTotal += eg;
+            applyEarned(er.data, eg);
+            log('体验「' + e.name + '」 +' + eg + ' 积分', 'ok');
+          } else if (/停用|已完成|重复/.test(errText(er))) {
+            skipped++;
+          } else {
+            failed++;
+            log('体验「' + e.name + '」失败：' + errText(er), 'warn');
+          }
+        }
+      }
+
+      // 4) 每日答题 + 一站到底（题库答案可匿名读取）
+      var qmap = await getQuestionMap(false);
+
+      var quizRes = await api('GET', '/api/daily-quiz/student?studentId=' + encodeURIComponent(state.sid));
+      if (quizRes.ok && quizRes.data && quizRes.data.submitted) {
+        log('每日答题：今日已完成，跳过', 'skip');
+      } else if (quizRes.ok && quizRes.data && quizRes.data.quiz && Array.isArray(quizRes.data.quiz.questions)) {
+        var qIds = quizRes.data.quiz.questions;
+        var ba = buildAnswers(qIds, qmap);
+        if (!ba.ok) {
+          log('每日答题未提交：' + ba.reason, 'warn'); failed++;
+        } else {
+          var qr = await api('POST', '/api/daily-quiz/submit', { studentId: state.sid, answers: ba.answers });
+          if (qr.ok && qr.data && qr.data.success) {
+            var qg = Number(qr.data.earnedPoints || 0);
+            earnedTotal += qg;
+            applyEarned(qr.data, qg);
+            log('每日答题：答对 ' + qr.data.correctCount + '/' + qr.data.totalCount + '， +' + qg + ' 积分', 'ok');
+          } else if (/已完成|已提交|明天/.test(errText(qr))) {
+            log('每日答题：' + errText(qr), 'skip'); skipped++;
+          } else {
+            failed++;
+            log('每日答题失败：' + errText(qr), 'warn');
+          }
+        }
+      } else if (quizRes.ok && (!quizRes.data || !quizRes.data.quiz)) {
+        log('每日答题：暂无题目，跳过', 'skip');
+      } else {
+        log('每日答题查询失败：' + errText(quizRes), 'warn');
+      }
+
+      var battleRes = await api('GET', '/api/battle/student?studentId=' + encodeURIComponent(state.sid));
+      if (battleRes.ok && battleRes.data && battleRes.data.played) {
+        log('一站到底：今日已参与，跳过', 'skip');
+      } else if (battleRes.ok && battleRes.data && battleRes.data.battle && Array.isArray(battleRes.data.battle.questions)) {
+        var bIds = battleRes.data.battle.questions;
+        var bb = buildAnswers(bIds, qmap);
+        if (!bb.ok) {
+          log('一站到底未提交：' + bb.reason, 'warn'); failed++;
+        } else {
+          var br = await api('POST', '/api/battle/submit', {
+            studentId: state.sid, answers: bb.answers, currentIdx: bIds.length - 1, preview: false
+          });
+          if (br.ok && br.data && br.data.success) {
+            var bg = Number(br.data.earnedPoints || 0);
+            earnedTotal += bg;
+            applyEarned(br.data, bg);
+            log('一站到底：答对 ' + br.data.correctCount + '/' + br.data.totalCount + '， +' + bg + ' 积分', 'ok');
+          } else if (/已参与|已完成|明天/.test(errText(br))) {
+            log('一站到底：' + errText(br), 'skip'); skipped++;
+          } else {
+            failed++;
+            log('一站到底失败：' + errText(br), 'warn');
+          }
+        }
+      } else if (battleRes.ok && (!battleRes.data || !battleRes.data.battle)) {
+        log('一站到底：暂无题目，跳过', 'skip');
+      } else {
+        log('一站到底查询失败：' + errText(battleRes), 'warn');
+      }
+
+      await refreshPoints(true);
+      log('━━ 一键领取完成：本次 +' + earnedTotal + ' 积分，当前 ' + state.points +
+          '（跳过已完成/未启用 ' + skipped + ' 项' + (failed ? '，失败 ' + failed + ' 项' : '') + '）━━', 'head');
+    } catch (e) {
+      log('一键领取中断：' + (e && e.message ? e.message : e), 'err');
+    } finally {
+      state.instantRunning = false;
+      syncButtons();
+    }
+  }
+
+  // ---------- 打字挂机 ----------
+  async function startTypingArticle(it) {
+    var r = await api('POST', '/api/typing-start', { studentId: state.sid, articleId: it.id });
+    var localNow = Date.now();
+    if (r.ok && r.data && r.data.ok) {
+      it.readyAt = localNow + Math.ceil(it.len * MS_PER_CHAR);
+      it.started = true;
+      return true;
+    }
+    it.readyAt = 0;
+    it.started = false;
+    return false;
+  }
+
+  async function typingLoop() {
+    if (state.typingRunning) return;
+    state.typingRunning = true;
+    state.stopFlag = false;
+    syncButtons();
+    try {
+      await ensureLogin();
+      log('━━━━━━ 启动自动打字刷分 ━━━━━━', 'head');
+      log('正在读取打字文章并开始计时…', 'info');
+      var artRes = await api('GET', '/api/typing-articles', undefined, { auth: false });
+      if (!artRes.ok || !Array.isArray(artRes.data)) throw new Error('获取打字文章失败：' + errText(artRes));
+      // 仅用中文文章（2 分/字，收益最高）
+      var items = artRes.data.filter(function (a) { return a && a.type === 'cn' && a.content; }).map(function (a) {
+        return {
+          id: a.id,
+          title: a.title || a.id,
+          len: a.content.length,
+          mode: 'cn',
+          reward: a.content.length * 2,
+          readyAt: 0,
+          started: false
+        };
+      });
+      if (!items.length) throw new Error('没有可用的中文打字文章');
+      items.sort(function (a, b) { return b.reward - a.reward; });
+      for (var i = 0; i < items.length; i++) {
+        await startTypingArticle(items[i]);
+      }
+      state.typingItems = items;
+      state.nextSubmitAt = Date.now();
+      log('已为 ' + items.length + ' 篇中文文章开始计时，服务器速度上限约 150 字/分钟，工具按 133 字/分钟保守提交。', 'info');
+      var firstWait = Math.round(Math.min.apply(null, items.map(function (x) { return x.len; })) * MS_PER_CHAR / 1000);
+      log('首篇约 ' + firstWait + ' 秒后提交并到账，之后约每 62 秒提交一次。', 'info');
+
+      while (!state.stopFlag) {
+        var now = Date.now();
+        var eligible = items.filter(function (it) { return it.started && it.readyAt <= now; });
+        if (now < state.nextSubmitAt) {
+          await sleep(Math.min(state.nextSubmitAt - now, 1000));
+          continue;
+        }
+        if (!eligible.length) {
+          var earliest = Math.min.apply(null, items.filter(function (it) { return it.started; }).map(function (it) { return it.readyAt; }));
+          if (!isFinite(earliest)) { for (var s = 0; s < items.length; s++) await startTypingArticle(items[s]); continue; }
+          await sleep(Math.max(200, Math.min(earliest - now, 1000)));
+          continue;
+        }
+        eligible.sort(function (a, b) { return b.reward - a.reward; });
+        var it = eligible[0];
+        it.started = false; // 防止并发重复提交
+        var sub = await api('POST', '/api/typing-submit', {
+          studentId: state.sid,
+          articleId: it.id,
+          mode: it.mode,
+          correctCount: it.len,
+          totalCount: it.len
+        });
+        var after = Date.now();
+        if (sub.status === 401) {
+          log('登录状态已失效，正在重新登录…', 'warn');
+          try {
+            await login();
+            for (var k = 0; k < items.length; k++) await startTypingArticle(items[k]);
+            state.nextSubmitAt = Date.now() + 2000;
+          } catch (e) {
+            log('重新登录失败：' + e.message, 'err');
+            state.nextSubmitAt = after + 5000;
+          }
+          continue;
+        }
+        if (sub.status === 429) {
+          log('服务器限速：' + errText(sub) + '，等待 62 秒…', 'warn');
+          it.started = true; // 计时仍然有效
+          state.nextSubmitAt = after + COOLDOWN_MS;
+          continue;
+        }
+        if (sub.ok && sub.data && sub.data.passed) {
+          var got = Number(sub.data.earnedPoints || 0);
+          applyEarned(sub.data, got);
+          log('打字「' + it.title + '」(' + it.len + '字) +' + got + ' 积分，当前 ' + state.points, 'ok');
+          await startTypingArticle(it);
+          state.nextSubmitAt = after + COOLDOWN_MS;
+        } else {
+          var reason = (sub.data && (sub.data.cheatReason || sub.data.error)) || ('HTTP ' + sub.status);
+          log('打字「' + it.title + '」未计分：' + reason + '，重新计时后继续', 'warn');
+          await startTypingArticle(it);
+          state.nextSubmitAt = after + COOLDOWN_MS;
+        }
+      }
+      log('自动打字刷分已停止。', 'info');
+    } catch (e) {
+      log('自动打字刷分中断：' + (e && e.message ? e.message : e), 'err');
+    } finally {
+      state.typingRunning = false;
+      state.stopFlag = false;
+      syncButtons();
+    }
+  }
+
+  // ---------- 事件 ----------
+  els.btnInstant.addEventListener('click', function () { runInstant(); });
+  els.btnTyping.addEventListener('click', function () { typingLoop(); });
+  els.btnStop.addEventListener('click', function () {
+    state.stopFlag = true;
+    log('正在停止挂机…', 'warn');
+  });
+  els.btnRefresh.addEventListener('click', async function () {
+    try { await ensureLogin(); await refreshPoints(false); }
+    catch (e) { log('刷新失败：' + e.message, 'err'); }
+  });
+  els.btnClearLog.addEventListener('click', function () { els.log.innerHTML = ''; });
+  els.studentNo.addEventListener('keydown', function (e) { if (e.key === 'Enter') els.password.focus(); });
+  els.password.addEventListener('keydown', function (e) { if (e.key === 'Enter') runInstant(); });
+
+  // 记住上次填写的服务器与学生学号（不保存密码）
+  try {
+    var savedNo = localStorage.getItem('ap_studentNo');
+    var savedUrl = localStorage.getItem('ap_baseUrl');
+    if (savedNo) els.studentNo.value = savedNo;
+    if (savedUrl) els.baseUrl.value = savedUrl;
+  } catch (e) {}
+  els.studentNo.addEventListener('change', function () { try { localStorage.setItem('ap_studentNo', els.studentNo.value); } catch (e) {} });
+  els.baseUrl.addEventListener('change', function () { try { localStorage.setItem('ap_baseUrl', els.baseUrl.value); } catch (e) {} });
+
+  renderUser();
+  syncButtons();
+  log('工具已就绪。请填写学号、密码后点击「一键自动加分」。', 'info');
+})();
+</script>
+</body>
+</html>
